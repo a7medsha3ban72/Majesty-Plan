@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الخطة التسويقية — ماجستي للأقمشة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { overflow-x: hidden; max-width: 100%; }
+body { font-family: 'Cairo', 'Segoe UI', 'Tahoma', Arial, sans-serif; line-height: 1.7; color: #1a1a1a; background: #f3f1ec; direction: rtl; }
+.container { max-width: 1100px; margin: 0 auto; padding: 24px 14px; width: 100%; }
+
+.header { background: linear-gradient(135deg, #0b1426 0%, #14233f 55%, #1f3a68 100%); color: white; padding: 36px 20px; border-radius: 16px; margin-bottom: 24px; text-align: center; position: relative; overflow: hidden; }
+.header::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(ellipse at center, rgba(255,255,255,0.06) 0%, transparent 60%); }
+.header .brand { font-size: 30px; font-weight: 900; color: #fff; margin-bottom: 2px; position: relative; letter-spacing: 1px; }
+.header .brand span { color: #d9ad52; }
+.header .slogan { font-size: 13px; color: #d9ad52; position: relative; margin-bottom: 8px; font-weight: 600; }
+.header h1 { font-size: 16px; font-weight: 500; opacity: 0.85; margin-bottom: 6px; position: relative; }
+.accent-bar { height: 4px; width: 80px; background: #d9ad52; margin: 12px auto; border-radius: 2px; }
+.platform-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.14); border-radius: 24px; padding: 8px 16px; font-size: 13px; font-weight: 700; margin-top: 12px; position: relative; flex-wrap: wrap; justify-content: center; }
+
+.section { background: white; border-radius: 12px; padding: 20px 16px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); overflow: hidden; }
+.section-title { font-size: 18px; font-weight: 700; color: #1a1a1a; margin-bottom: 6px; border-right: 5px solid #1f3a68; padding-right: 12px; }
+.section-sub { font-size: 13px; color: #64748b; margin-bottom: 18px; padding-right: 17px; }
+
+.metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+@media (min-width: 600px) { .metrics-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); } }
+.metric-card { padding: 16px; border-radius: 10px; border: 2px solid #e6e1d6; position: relative; }
+.metric-card.dark { background: linear-gradient(135deg, #0b1426, #101d36); color: white; border: none; }
+.metric-card.navy { background: linear-gradient(135deg, #1f3a68, #14233f); color: white; border: none; }
+.metric-card.gold { background: linear-gradient(135deg, #c3922f, #9c7020); color: white; border: none; }
+.metric-card.snap { background: linear-gradient(135deg, #f5d90a, #e8c400); color: #1a1a1a; border: none; }
+.metric-card.muted { background: #faf8f3; }
+.metric-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.8; margin-bottom: 4px; }
+.metric-value { font-size: 20px; font-weight: 700; line-height: 1.1; }
+.metric-sub { font-size: 11px; opacity: 0.75; margin-top: 4px; }
+
+.table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 10px; border: 1px solid #e6e1d6; }
+.cmp-table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 12.5px; }
+.cmp-table th { background: #0b1426; color: white; padding: 10px 12px; text-align: right; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.cmp-table th.us { background: #9c7020; }
+.cmp-table td { padding: 10px 12px; border-bottom: 1px solid #eee9de; vertical-align: top; color: #334155; }
+.cmp-table td:first-child { font-weight: 700; color: #1a1a1a; background: #faf8f3; white-space: nowrap; }
+.cmp-table td.us { background: #fff8e8; }
+.cmp-table tr:last-child td { border-bottom: none; }
+.cmp-table tr.grand-total td { background: #0b1426; color: white; font-weight: 700; }
+
+.badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+.badge-navy { background: #e3e9f4; color: #1f3a68; }
+.badge-gold { background: #fef3c7; color: #92400e; }
+.badge-green { background: #d1fae5; color: #065f46; }
+.badge-red { background: #fee2e2; color: #991b1b; }
+.badge-snap { background: #fff7b0; color: #6b5a00; }
+
+.insight-box { border-radius: 10px; padding: 20px; margin-bottom: 16px; border-right: 4px solid; }
+.insight-box.critical { background: #fff5f5; border-color: #e53935; }
+.insight-box.warning { background: #fffbeb; border-color: #f59e0b; }
+.insight-box.success { background: #f0fdf4; border-color: #22c55e; }
+.insight-box.info { background: #f1f4fa; border-color: #1f3a68; }
+.insight-box.snapbox { background: #fffde6; border-color: #e8c400; }
+.insight-title { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.critical .insight-title { color: #991b1b; }
+.warning .insight-title { color: #92400e; }
+.success .insight-title { color: #14532d; }
+.info .insight-title { color: #14233f; }
+.snapbox .insight-title { color: #5c4d00; }
+.insight-text { font-size: 13px; line-height: 1.7; color: #475569; }
+.action-list { margin-top: 10px; margin-right: 16px; }
+.action-list li { font-size: 13px; color: #334155; margin-bottom: 4px; }
+
+.swot-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 700px) { .swot-grid { grid-template-columns: 1fr 1fr; } }
+.swot-card { border-radius: 12px; padding: 18px; border-top: 5px solid; }
+.swot-card.s { background: #f0fdf4; border-color: #16a34a; }
+.swot-card.w { background: #fff5f5; border-color: #dc2626; }
+.swot-card.o { background: #eff6ff; border-color: #2563eb; }
+.swot-card.t { background: #fffbeb; border-color: #d97706; }
+.swot-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.swot-letter { width: 34px; height: 34px; border-radius: 8px; color: white; font-weight: 900; font-size: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.s .swot-letter { background: #16a34a; } .w .swot-letter { background: #dc2626; } .o .swot-letter { background: #2563eb; } .t .swot-letter { background: #d97706; }
+.swot-title { font-size: 15px; font-weight: 700; }
+.s .swot-title { color: #14532d; } .w .swot-title { color: #991b1b; } .o .swot-title { color: #1e3a8a; } .t .swot-title { color: #92400e; }
+.swot-list { margin-right: 18px; }
+.swot-list li { font-size: 12.5px; color: #334155; margin-bottom: 7px; line-height: 1.7; }
+
+.comp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 18px; }
+.platform-card { border-radius: 12px; padding: 18px; background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.07); border: 1px solid #eee9de; border-right-width: 4px; border-right-color: #1f3a68; }
+.platform-card-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+.platform-card-url { font-size: 11px; color: #64748b; margin-bottom: 10px; direction: ltr; text-align: right; }
+.mini-label { font-size: 11px; font-weight: 700; margin: 10px 0 4px; }
+.mini-label.plus { color: #15803d; } .mini-label.minus { color: #b91c1c; }
+.mini-list { margin-right: 16px; }
+.mini-list li { font-size: 12px; color: #475569; margin-bottom: 3px; }
+
+.pillar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.pillar-card { padding: 16px; border-radius: 10px; background: #faf8f3; border-right: 4px solid #1f3a68; }
+.pillar-title { font-size: 13px; font-weight: 700; color: #14233f; margin-bottom: 6px; }
+.pillar-text { font-size: 12px; color: #475569; line-height: 1.7; }
+
+.objective-list { display: flex; flex-direction: column; gap: 12px; }
+.objective-item { padding: 16px 18px; border-radius: 10px; background: #faf8f3; border-right: 4px solid #1f3a68; display: flex; gap: 14px; align-items: flex-start; }
+.objective-num { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg,#1f3a68,#14233f); color: white; font-weight: 700; font-size: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.objective-body { flex: 1; }
+.objective-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+.objective-title { font-size: 14px; font-weight: 700; color: #1a1a1a; }
+.objective-text { font-size: 12.5px; color: #475569; line-height: 1.7; }
+
+.idea-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.idea-card { padding: 16px; border-radius: 10px; background: #faf8f3; border-right: 4px solid #c3922f; }
+.idea-num { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: #c3922f; color: white; font-size: 11px; font-weight: 700; align-items: center; justify-content: center; margin-left: 6px; flex-shrink: 0; }
+.idea-title { font-size: 13px; font-weight: 700; color: #7c5a05; margin-bottom: 6px; display: flex; align-items: center; }
+.idea-text { font-size: 12px; color: #475569; line-height: 1.7; }
+
+.phase-list { display: flex; flex-direction: column; gap: 10px; }
+.phase { display: flex; gap: 12px; align-items: stretch; }
+.phase-step { flex-shrink: 0; width: 92px; border-radius: 10px; background: #0b1426; color: #f5d90a; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px; line-height: 1.4; }
+.phase-body { flex: 1; background: #fffde6; border-radius: 10px; padding: 12px 14px; border: 1px solid #f3e7a0; }
+.phase-title { font-size: 13px; font-weight: 700; color: #1a1a1a; margin-bottom: 4px; }
+.phase-text { font-size: 12px; color: #475569; line-height: 1.7; }
+
+.month-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 800px) { .month-grid { grid-template-columns: repeat(3, 1fr); } }
+.month-card { border-radius: 12px; overflow: hidden; border: 1px solid #e6e1d6; background: #fff; }
+.month-top { padding: 14px 16px; color: white; }
+.month-card.m1 .month-top { background: linear-gradient(135deg, #14233f, #1f3a68); }
+.month-card.m2 .month-top { background: linear-gradient(135deg, #9c7020, #c3922f); }
+.month-card.m3 .month-top { background: linear-gradient(135deg, #0b1426, #14233f); }
+.month-name { font-size: 12px; opacity: 0.8; font-weight: 600; }
+.month-theme { font-size: 16px; font-weight: 800; margin-top: 2px; }
+.month-budget { font-size: 12px; margin-top: 6px; background: rgba(255,255,255,0.16); display: inline-block; padding: 3px 10px; border-radius: 12px; font-weight: 700; }
+.month-body { padding: 14px 16px; }
+.month-body .mini-label { color: #14233f; margin-top: 4px; }
+.month-body ul { margin-right: 16px; margin-bottom: 10px; }
+.month-body li { font-size: 12px; color: #475569; margin-bottom: 4px; line-height: 1.65; }
+.gate { font-size: 11.5px; background: #faf8f3; border-radius: 8px; padding: 8px 10px; color: #14233f; border-right: 3px solid #c3922f; }
+
+.kw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.kw-card { padding: 14px; border-radius: 10px; background: #faf8f3; border: 1px solid #e6e1d6; }
+.kw-title { font-size: 12.5px; font-weight: 700; color: #14233f; margin-bottom: 8px; }
+.kw-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.kw-tag { font-size: 11px; background: white; border: 1px solid #ddd6c6; border-radius: 12px; padding: 2px 9px; color: #334155; }
+.kw-card.neg { background: #fff5f5; border-color: #fecaca; }
+.kw-card.neg .kw-title { color: #991b1b; }
+.kw-card.neg .kw-tag { border-color: #fecaca; }
+
+.challenge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.challenge-card { border-radius: 10px; padding: 16px; background: #fff; border: 1px solid #eee9de; border-right: 4px solid #dc2626; }
+.challenge-card.mid { border-right-color: #f59e0b; }
+.challenge-title { font-size: 13.5px; font-weight: 700; color: #1a1a1a; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.challenge-text { font-size: 12px; color: #475569; line-height: 1.7; }
+.challenge-fix { font-size: 12px; color: #14532d; background: #f0fdf4; border-radius: 8px; padding: 8px 10px; margin-top: 8px; line-height: 1.65; }
+
+@media (min-width: 600px) {
+    .header .brand { font-size: 40px; }
+    .header h1 { font-size: 20px; }
+    .metric-value { font-size: 24px; }
+    .section { padding: 28px 24px; }
+    .section-title { font-size: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="brand">ماجستي <span>للأقمشة</span></div>
+        <div class="slogan">Majesty Fabrics · الفخامة لأصحاب الفخامة</div>
+        <h1>تحليل المتجر قبل الإطلاق · تحليل SWOT · تحليل المنافسين · تحديات البداية · الخطة الإعلانية</h1>
+        <div class="accent-bar"></div>
+        <div class="platform-badge">🧵 Snapchat · TikTok · Instagram · Google Ads</div>
+    </div>
+
+    <!-- BUSINESS SNAPSHOT -->
+    <div class="section" style="border-top: 4px solid #1f3a68;">
+        <h2 class="section-title">🔎 نظرة عامة على النشاط</h2>
+
+        <div class="metrics-grid">
+            <div class="metric-card navy">
+                <div class="metric-label">المنصة</div>
+                <div class="metric-value">زد</div>
+                <div class="metric-sub">majestyfabrics.com · قيد الإنشاء</div>
+            </div>
+            <div class="metric-card dark">
+                <div class="metric-label">الخبرة</div>
+                <div class="metric-value">+17 سنة</div>
+                <div class="metric-sub">من الكويت إلى السعودية</div>
+            </div>
+            <div class="metric-card gold">
+                <div class="metric-label">السوق المستهدف</div>
+                <div class="metric-value">السعودية</div>
+                <div class="metric-sub">الشحن من مستودع الكويت</div>
+            </div>
+            <div class="metric-card muted">
+                <div class="metric-label">السعر الحالي</div>
+                <div class="metric-value">179 ر.س</div>
+                <div class="metric-sub">للقطعة · سعر موحد لكل المنتجات المعروضة</div>
+            </div>
+        </div>
+
+        <div class="pillar-grid">
+            <div class="pillar-card">
+                <div class="pillar-title">🧵 طبيعة النشاط</div>
+                <div class="pillar-text">متجر <b>أقمشة رجالية لتفصيل الثياب</b> بخبرة كويتية تتجاوز 17 سنة، يدخل السوق السعودي بمتجر إلكتروني وأسعار بالريال.</div>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-title">🛍️ الأقسام</div>
+                <div class="pillar-text"><b>أقمشة شتوية:</b> كشميري، هندي بملمس ونقشة إنجليزية، أقمشة مناسبات. <b>أقمشة صيفية.</b> ألوان: أسود، كحلي، بترولي، رمادي، بني، رصاصي.</div>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-title">👥 الجمهور المستهدف</div>
+                <div class="pillar-text">رجال 22–55 في السعودية يفصّلون ثيابهم الشتوية وثياب المناسبات، ومن يشتري قماشاً كهدية (الزوجة، الأم)، ومحبو الذوق الخليجي الفاخر.</div>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-title">💳 الدفع والشحن</div>
+                <div class="pillar-text">مدى، Visa/Mastercard، Apple Pay، تحويل بنكي، وتقسيط <b>إمكان ومدفوع</b>. الشحن للسعودية عبر شركات شحن، والمدة «حسب المدينة والإجراءات» دون رقم محدد.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STORE ANALYSIS -->
+    <div class="section" style="border-top: 4px solid #c3922f;">
+        <h2 class="section-title" style="border-color:#c3922f;">🏬 تحليل المتجر الإلكتروني (قبل الإطلاق)</h2>
+        <div class="section-sub">ملاحظات على النسخة الحالية من المتجر — نوفمبر 2026</div>
+
+        <div class="insight-box success">
+            <div class="insight-title">✅ ما يعمل بشكل جيد</div>
+            <ul class="action-list">
+                <li>شعار وهوية واضحة: «الفخامة لأصحاب الفخامة» مع رواية «من الكويت للسعودية».</li>
+                <li>تقسيم بسيط حسب الموسم (شتوي / صيفي) يناسب طريقة تفكير مشتري قماش الثوب.</li>
+                <li>سياسة استرجاع واستبدال واضحة (7 أيام للاسترجاع و10 للاستبدال) والسجل التجاري ظاهر.</li>
+                <li>وسائل دفع متعددة مع خيارات تقسيط.</li>
+            </ul>
+        </div>
+
+        <div class="insight-box critical">
+            <div class="insight-title">🔴 ما يحتاج معالجة قبل تشغيل الإعلانات</div>
+            <ul class="action-list">
+                <li><b>روابط الأقسام معطلة</b> (تشير إلى صفحة غير موجودة)، وبعض روابط المنتجات لا تطابق المنتج (N0102 يفتح رابط N0201).</li>
+                <li><b>لا يوجد وصف ولا مواصفات للمنتجات</b>: الخامة ونسبتها، الوزن، العرض، طول القطعة (كم ثوب تكفي)، ودرجة «السوبر» — وهي أهم ميزة تنافسية ولا تظهر.</li>
+                <li><b>سعر موحد 179 ر.س لكل المنتجات</b> — يبدو كسعر مبدئي، ولا يعكس الفرق بين الكشميري والهندي والإنجليزي.</li>
+                <li><b>تضارب أرقام التواصل</b>: واتساب بمفتاح الكويت (965+) ورقم آخر في بيانات الصفحة بمفتاح عُمان (968+).</li>
+                <li><b>مدة التوصيل للسعودية غير محددة</b> ولا رسوم شحن واضحة — أول سؤال لعميل يشتري من متجر يشحن من خارج المملكة.</li>
+                <li><b>تضارب التموضع</b>: عنوان الصفحة «أقمشة في الكويت» بينما المحتوى موجه للسعودية — يؤثر على Google وعلى ثقة العميل السعودي.</li>
+                <li>نصوص غير مكتملة («جاري التحميل»، «لم يتم العثور على منتجات»، «/account») وأخطاء إملائية («تصينفات»، «قمش»).</li>
+                <li>لا توجد روابط لحسابات السوشيال، والتقييمات عامة بلا تاريخ أو منتج، ولا يوجد تابي أو تمارا.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- DIGITAL ASSETS -->
+    <div class="section" style="border-top: 4px solid #0b1426;">
+        <h2 class="section-title" style="border-color:#0b1426;">📱 وضع الأصول الرقمية</h2>
+        <div class="section-sub">البداية من الصفر في الحسابات والبيانات، مع أصل قوي واحد: محتوى المشاهير</div>
+
+        <div class="metrics-grid">
+            <div class="metric-card snap">
+                <div class="metric-label">محتوى المشاهير</div>
+                <div class="metric-value">الأصل الأقوى</div>
+                <div class="metric-sub">Spark على سناب + Dark على باقي المنصات</div>
+            </div>
+            <div class="metric-card dark">
+                <div class="metric-label">الحسابات الإعلانية</div>
+                <div class="metric-value">جديدة</div>
+                <div class="metric-sub">بلا سجل إنفاق أو ثقة لدى المنصات</div>
+            </div>
+            <div class="metric-card navy">
+                <div class="metric-label">البيكسلات</div>
+                <div class="metric-value">0 أحداث</div>
+                <div class="metric-sub">لا توجد بيانات شراء سابقة</div>
+            </div>
+            <div class="metric-card muted">
+                <div class="metric-label">حسابات السوشيال</div>
+                <div class="metric-value">غير ظاهرة</div>
+                <div class="metric-sub">لا روابط في المتجر</div>
+            </div>
+        </div>
+
+        <div class="insight-box warning">
+            <div class="insight-title">⚠️ ما يعنيه ذلك للخطة</div>
+            <div class="insight-text">لا توجد بيانات تاريخية نبني عليها، فالأسابيع الأولى هي مرحلة <b>تجميع بيانات وتدريب للبيكسلات</b> أكثر منها مرحلة أرباح. محتوى المشاهير يختصر جزءاً كبيراً من بناء الثقة، لكنه لا يعوّض نقص بيانات الشراء على البيكسل.</div>
+        </div>
+    </div>
+
+    <!-- SWOT -->
+    <div class="section" style="border-top: 4px solid #0b1426;">
+        <h2 class="section-title" style="border-color:#0b1426;">🧭 تحليل SWOT</h2>
+        <div class="section-sub">نقاط القوة والضعف (داخلية) — الفرص والتهديدات (خارجية)</div>
+
+        <div class="swot-grid">
+            <div class="swot-card s">
+                <div class="swot-head"><div class="swot-letter">S</div><div class="swot-title">نقاط القوة</div></div>
+                <ul class="swot-list">
+                    <li><b>محتوى مشاهير سناب شات</b> جاهز للتشغيل كإعلانات Spark وإعادة استخدامه على باقي المنصات.</li>
+                    <li><b>17 سنة خبرة من الكويت</b> — قصة «الذوق الكويتي» مميزة وسط متاجر سعودية متشابهة.</li>
+                    <li><b>قماش سوبر وجودة عالية</b> وخبرة في اختيار الأقمشة.</li>
+                    <li>تخصص واضح في الأقمشة الرجالية الشتوية مع تشكيلة صيفية.</li>
+                    <li>سياسة استرجاع واستبدال مكتوبة، ووسائل تقسيط.</li>
+                </ul>
+            </div>
+            <div class="swot-card w">
+                <div class="swot-head"><div class="swot-letter">W</div><div class="swot-title">نقاط الضعف</div></div>
+                <ul class="swot-list">
+                    <li><b>متجر جديد بلا تقييمات حقيقية</b> ولا حسابات اجتماعية ظاهرة.</li>
+                    <li><b>حسابات إعلانية وبيكسلات جديدة</b> بلا أي بيانات شراء.</li>
+                    <li><b>الشحن من الكويت</b> بمدة ورسوم غير معلنة، أمام منافسين يوصلون مجاناً خلال أيام.</li>
+                    <li><b>السعر 179 ر.س للقطعة الواحدة</b> أعلى من باقات المنافسين (3 قطع بسعر 199–339 ر.س).</li>
+                    <li>غياب مواصفات المنتجات، وروابط معطلة وتضارب أرقام التواصل.</li>
+                    <li>لا يوجد تابي أو تمارا، وهما الأشهر لدى العميل السعودي.</li>
+                </ul>
+            </div>
+            <div class="swot-card o">
+                <div class="swot-head"><div class="swot-letter">O</div><div class="swot-title">الفرص</div></div>
+                <ul class="swot-list">
+                    <li><b>ذروة موسم الأقمشة الشتوية</b> (ديسمبر – فبراير) تتزامن مع الإطلاق.</li>
+                    <li><b>رمضان وعيد الفطر 2027</b> (رمضان يبدأ نحو 8 فبراير): قماش ثوب العيد يُطلب مبكراً قبل زحمة الخياطين.</li>
+                    <li><b>يوم التأسيس (22 فبراير)</b> وطلب الثياب والإطلالة التقليدية.</li>
+                    <li><b>سناب شات هو المنصة الأقوى للجمهور السعودي</b>، والمشاهير يمنحون ثقة فورية لمتجر جديد.</li>
+                    <li><b>الهدايا</b>: القماش الرجالي هدية شائعة من الزوجة أو للأب — شريحة يمكن استهدافها.</li>
+                    <li>أغلب المنافسين يكررون نفس الرسالة (فخامة + ضمان + شحن)، وقصة الكويت تمنح تميزاً.</li>
+                </ul>
+            </div>
+            <div class="swot-card t">
+                <div class="swot-head"><div class="swot-letter">T</div><div class="swot-title">التهديدات</div></div>
+                <ul class="swot-list">
+                    <li><b>سوق مزدحم بمتاجر محلية</b> بخبرة طويلة (دانتي منذ 1994، نرشي 25 عاماً).</li>
+                    <li><b>حرب باقات</b>: 3 أقمشة بـ199 ر.س (ركن الأنسجة) و3 بـ290–339 ر.س (دانتي).</li>
+                    <li><b>الشحن المجاني والسريع</b> أصبح معياراً لدى المنافسين (ريسنت، نرشي).</li>
+                    <li>طبيعة المنتج الحسية: العميل يريد لمس القماش وتأكيد اللون قبل الشراء.</li>
+                    <li>ارتفاع تكلفة الإعلانات في رمضان وقبل العيد بسبب ازدحام المعلنين.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMPETITOR ANALYSIS -->
+    <div class="section" style="border-top: 4px solid #c3922f;">
+        <h2 class="section-title" style="border-color:#c3922f;">⚔️ تحليل أقرب المنافسين</h2>
+        <div class="section-sub">مقارنة مبنية على ما يظهر في متاجر المنافسين — نوفمبر 2026</div>
+
+        <div class="table-wrap">
+        <table class="cmp-table">
+            <thead>
+                <tr>
+                    <th>المعيار</th>
+                    <th class="us">ماجستي</th>
+                    <th>دانتي</th>
+                    <th>نرشي</th>
+                    <th>ريسنت</th>
+                    <th>ركن الأنسجة</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>التموضع</td>
+                    <td class="us">فخامة بخبرة كويتية</td>
+                    <td>أكثر من 100 نوع ياباني وكوري وتايواني</td>
+                    <td>جوخ ومقلم شتوي + ياباني صيفي</td>
+                    <td>أقمشة من مصانع عالمية</td>
+                    <td>شتوي + إكسسوارات الثوب</td>
+                </tr>
+                <tr>
+                    <td>الخبرة المعلنة</td>
+                    <td class="us">+17 سنة</td>
+                    <td><span class="badge badge-green">منذ 1994</span></td>
+                    <td>25 عاماً</td>
+                    <td>غير مذكورة</td>
+                    <td>غير مذكورة</td>
+                </tr>
+                <tr>
+                    <td>السعر والعروض</td>
+                    <td class="us">179 ر.س للقطعة، بلا باقات</td>
+                    <td>باقة 3 شتوي بـ290، وأي 3 بـ339 ر.س</td>
+                    <td>عروض شتاء</td>
+                    <td>—</td>
+                    <td><span class="badge badge-red">3 قطع بـ199 ر.س</span></td>
+                </tr>
+                <tr>
+                    <td>الشحن</td>
+                    <td class="us"><span class="badge badge-red">من الكويت · مدة غير محددة</span></td>
+                    <td>توصيل لكل المملكة</td>
+                    <td><span class="badge badge-green">مجاني</span> داخل وخارج المملكة</td>
+                    <td><span class="badge badge-green">مجاني</span> · حتى 5 أيام</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>الضمان</td>
+                    <td class="us">استرجاع 7 أيام</td>
+                    <td>ضمان ذهبي</td>
+                    <td>ضمان ذهبي</td>
+                    <td>ضمان ذهبي</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>التقسيط</td>
+                    <td class="us">إمكان، مدفوع</td>
+                    <td>—</td>
+                    <td>تابي، تمارا</td>
+                    <td>—</td>
+                    <td>—</td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+
+        <div class="comp-grid">
+            <div class="platform-card">
+                <div class="platform-card-title">دانتي <span class="badge badge-red">الأقوى بالخبرة والباقات</span></div>
+                <div class="platform-card-url">dantetoob.com</div>
+                <div class="mini-label plus">✔ ما يميّزه</div>
+                <ul class="mini-list">
+                    <li>خبرة منذ 1994 وضمان ذهبي</li>
+                    <li>باقات واضحة تخفض سعر القطعة إلى ~97–113 ر.س</li>
+                </ul>
+                <div class="mini-label minus">✘ نقاط ضعفه</div>
+                <ul class="mini-list">
+                    <li>رسالة تعتمد على تنوع المصادر لا على قصة مميزة</li>
+                </ul>
+            </div>
+            <div class="platform-card">
+                <div class="platform-card-title">نرشي <span class="badge badge-navy">الأقوى بالخدمة</span></div>
+                <div class="platform-card-url">narchy-sa.com</div>
+                <div class="mini-label plus">✔ ما يميّزه</div>
+                <ul class="mini-list">
+                    <li>شحن مجاني وتابي وتمارا وضمان ذهبي</li>
+                    <li>تقييمات عملاء تذكر التوصيل خلال يومين</li>
+                </ul>
+                <div class="mini-label minus">✘ نقاط ضعفه</div>
+                <ul class="mini-list">
+                    <li>لا حسابات اجتماعية ظاهرة في المتجر، والتواصل عبر واتساب فقط</li>
+                </ul>
+            </div>
+            <div class="platform-card">
+                <div class="platform-card-title">ركن الأنسجة <span class="badge badge-red">الأرخص</span></div>
+                <div class="platform-card-url">rukn-alansija.com</div>
+                <div class="mini-label plus">✔ ما يميّزه</div>
+                <ul class="mini-list">
+                    <li>عرض قوي: قطعة شتوي بـ99 والثلاث بـ199 ر.س</li>
+                </ul>
+                <div class="mini-label minus">✘ نقاط ضعفه</div>
+                <ul class="mini-list">
+                    <li>تموضع سعري يضعف صورة الفخامة</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="insight-box info" style="margin-top:18px;margin-bottom:0;">
+            <div class="insight-title">💡 مرجع الأسعار في السوق</div>
+            <div class="insight-text">القطعة الشتوية المفردة تُباع عند المنافسين بين 160 و219 ر.س تقريباً (مثل أزراري 169 مع شحن مجاني، وسرمدي 219)، بينما تنزل الباقات بسعر القطعة إلى 66–113 ر.س. سعر <b>179 ر.س منافس كقطعة مفردة</b>، لكن الإعلان دون باقة سيخسر أمام عروض «3 بسعر». <b>الشحن المجاني هو أكبر فجوة</b> يجب سدها قبل الإطلاق.</div>
+        </div>
+    </div>
+
+    <!-- OBJECTIVES -->
+    <div class="section" style="border-top: 4px solid #1f3a68;">
+        <h2 class="section-title">🎯 أهداف الخطة عبر قمع التسويق</h2>
+        <div class="section-sub">البداية بتدريب البيكسلات وبناء الثقة، ثم التحول للمبيعات</div>
+        <div class="objective-list">
+            <div class="objective-item">
+                <div class="objective-num">1</div>
+                <div class="objective-body">
+                    <div class="objective-head"><span class="objective-title">التعريف بالعلامة عبر المشاهير</span><span class="badge badge-navy">TOFU</span></div>
+                    <div class="objective-text">نقل الثقة من المشهور إلى متجر جديد لا يعرفه أحد في السعودية، وبناء جماهير مشاهدات وزيارات لإعادة الاستهداف.</div>
+                </div>
+            </div>
+            <div class="objective-item">
+                <div class="objective-num">2</div>
+                <div class="objective-body">
+                    <div class="objective-head"><span class="objective-title">تدريب البيكسلات</span><span class="badge badge-snap">Data</span></div>
+                    <div class="objective-text">تجميع أحداث (مشاهدة منتج، إضافة للسلة، بدء الدفع، شراء) بأسرع وقت حتى تصبح حملات الشراء ممكنة وفعالة.</div>
+                </div>
+            </div>
+            <div class="objective-item">
+                <div class="objective-num">3</div>
+                <div class="objective-body">
+                    <div class="objective-head"><span class="objective-title">المبيعات عبر المتجر</span><span class="badge badge-navy">BOFU</span></div>
+                    <div class="objective-text">تحويل المهتمين إلى طلبات، والتقاط الباحثين على Google عن أقمشة الثياب الشتوية.</div>
+                </div>
+            </div>
+            <div class="objective-item">
+                <div class="objective-num">4</div>
+                <div class="objective-body">
+                    <div class="objective-head"><span class="objective-title">بناء قاعدة عملاء متكررة</span><span class="badge badge-navy">Retention</span></div>
+                    <div class="objective-text">تحويل مشتري الشتاء إلى مشتري العيد والصيف عبر إعادة الاستهداف والعروض الموسمية.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRE-LAUNCH -->
+    <div class="section" style="border-top: 4px solid #e53935;">
+        <h2 class="section-title" style="border-color:#e53935;">🔴 متطلبات ما قبل الإطلاق</h2>
+
+        <div class="insight-box critical">
+            <div class="insight-title">🔴 المتجر</div>
+            <ul class="action-list">
+                <li>إصلاح روابط الأقسام وروابط المنتجات، وإزالة النصوص غير المكتملة والأخطاء الإملائية</li>
+                <li>كتابة وصف ومواصفات لكل قماش: الخامة، الوزن، الملمس، المقاس (يكفي كم ثوب)، ودرجة «السوبر»</li>
+                <li>تحديد مدة التوصيل ورسومه للسعودية بوضوح في صفحة المنتج، وتوفير <b>شحن مجاني فوق حد معيّن</b></li>
+                <li>إطلاق <b>باقات</b> (2 أو 3 أقمشة بسعر) لمنافسة عروض السوق</li>
+                <li>توحيد رقم تواصل واحد (ويُفضّل رقم سعودي)، وتعديل عنوان الصفحة ليستهدف السعودية</li>
+                <li>إضافة تابي أو تمارا إن أمكن، وروابط الحسابات الاجتماعية</li>
+            </ul>
+        </div>
+
+        <div class="insight-box info">
+            <div class="insight-title">⚙️ التتبع والحسابات</div>
+            <div class="insight-text">ربط Snap Pixel وTikTok Pixel وMeta Pixel مع Conversions API من خلال تكاملات زد، وربط تحويلات Google، واختبار كل الأحداث بطلب تجريبي حقيقي. توثيق الحسابات الإعلانية ووسائل الدفع مبكراً، وتجهيز ملفات عامة (Public Profile) على سناب وحسابات TikTok وInstagram بمحتوى أولي قبل أول إعلان.</div>
+        </div>
+
+        <div class="insight-box warning">
+            <div class="insight-title">🤝 اتفاقيات المشاهير</div>
+            <ul class="action-list">
+                <li>حق استخدام المحتوى إعلانياً لمدة محددة (ويُفضّل 3 أشهر على الأقل) على كل المنصات وليس سناب فقط</li>
+                <li>استلام الملفات الخام بدون نصوص أو موسيقى، لإعادة مونتاجها كإعلانات Dark</li>
+                <li>منح صلاحية تشغيل الإعلان من حساب المشهور على سناب (Spark) قبل موعد النشر</li>
+                <li>كود خصم خاص بكل مشهور لقياس أثره بدقة، والتأكد من رخصة «موثوق» للإعلان</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- SNAP PIXEL CHALLENGE -->
+    <div class="section" style="border-top: 4px solid #e8c400;">
+        <h2 class="section-title" style="border-color:#e8c400;">👻 تحدي سناب شات في البداية: البيكسل وحدث الشراء</h2>
+        <div class="section-sub">50% من الميزانية على سناب، وأول عائق هو أن البيكسل جديد ولا يملك بيانات شراء</div>
+
+        <div class="insight-box snapbox">
+            <div class="insight-title">⚠️ أين المشكلة؟</div>
+            <div class="insight-text">حملات الشراء على سناب تعتمد على بيانات البيكسل لإيجاد الأشخاص الأكثر احتمالاً للشراء. مع بيكسل جديد بلا أحداث شراء، قد <b>ترفض المنصة</b> اختيار هدف الشراء بنافذة تحويل قصيرة (7 أيام) وتقترح نافذة 28 يوماً أو الانتظار حتى تتجمع أحداث كافية. وحتى عند قبولها، تكون الحملة <b>بلا إشارة تتعلم منها</b>، فترتفع تكلفة الطلب في الأسابيع الأولى. المرجع الشائع هو نحو 50 عملية شراء قبل أن يبدأ التحسين على الشراء بالعمل بكفاءة.</div>
+        </div>
+
+        <div class="phase-list">
+            <div class="phase">
+                <div class="phase-step">المرحلة 0<br>قبل الإطلاق</div>
+                <div class="phase-body">
+                    <div class="phase-title">تركيب صحيح قبل أي إنفاق</div>
+                    <div class="phase-text">Snap Pixel + Conversions API عبر زد، واختبار أحداث: مشاهدة الصفحة، مشاهدة المنتج، الإضافة للسلة، بدء الدفع، الشراء — مع القيمة والعملة.</div>
+                </div>
+            </div>
+            <div class="phase">
+                <div class="phase-step">المرحلة 1<br>الأسبوع 1–2</div>
+                <div class="phase-body">
+                    <div class="phase-title">Spark على محتوى المشاهير بهدف أعلى في القمع</div>
+                    <div class="phase-text">تشغيل إعلانات المشاهير بهدف الزيارات (Landing Page Views) أو الإضافة للسلة لتجميع أحداث بسرعة وتكلفة أقل، مع حملة شراء صغيرة موازية بنافذة 28 يوماً إن لم تُتح نافذة 7 أيام.</div>
+                </div>
+            </div>
+            <div class="phase">
+                <div class="phase-step">المرحلة 2<br>بعد تجميع المشتريات</div>
+                <div class="phase-body">
+                    <div class="phase-title">التحويل التدريجي لهدف الشراء</div>
+                    <div class="phase-text">عند تجميع عدد كافٍ من المشتريات (ومنها المشتريات القادمة من TikTok وGoogle التي تُسجَّل على البيكسل أيضاً)، نقل الميزانية تدريجياً إلى حملات الشراء، مع إبقاء حملة الإضافة للسلة كمصدر بيانات.</div>
+                </div>
+            </div>
+            <div class="phase">
+                <div class="phase-step">قاعدة<br>ثابتة</div>
+                <div class="phase-body">
+                    <div class="phase-title">عدم التعديل خلال التعلّم</div>
+                    <div class="phase-text">لا تعديل على الميزانية أو الاستهداف أو الإعلانات في أول 4 أيام من أي مجموعة إعلانية، والرفع بنسبة 20–30% كل عدة أيام بدلاً من مضاعفة الميزانية دفعة واحدة.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INFLUENCER MODEL -->
+    <div class="section" style="border-top: 4px solid #16a34a;">
+        <h2 class="section-title" style="border-color:#16a34a;">⭐ نموذج تشغيل محتوى المشاهير</h2>
+        <div class="section-sub">فيديو واحد من المشهور = إعلان Spark على سناب + عدة نسخ Dark على باقي المنصات</div>
+
+        <div class="pillar-grid">
+            <div class="pillar-card" style="border-color:#16a34a;">
+                <div class="pillar-title">🎯 اختيار المشاهير</div>
+                <div class="pillar-text">جمهور سعودي رجالي بالدرجة الأولى، وتنويع بين مشهور كبير للثقة ومشاهير متوسطين للتكلفة، وعدم الاعتماد على اسم واحد.</div>
+            </div>
+            <div class="pillar-card" style="border-color:#16a34a;">
+                <div class="pillar-title">📝 البريف المطلوب</div>
+                <div class="pillar-text">افتتاحية قوية في أول ثانيتين، لمس القماش وتقريبه للكاميرا تحت إضاءة طبيعية، ذكر الخامة والسعر والباقة، والثوب بعد التفصيل إن أمكن، ودعوة واضحة للطلب.</div>
+            </div>
+            <div class="pillar-card" style="border-color:#16a34a;">
+                <div class="pillar-title">🔁 إعادة الاستخدام (Dark)</div>
+                <div class="pillar-text">قص أفضل المقاطع إلى نسخ 9–15 ثانية لـ TikTok وInstagram Reels، مع نصوص على الشاشة بلغة كل منصة، واختبار افتتاحيات مختلفة لنفس الفيديو.</div>
+            </div>
+            <div class="pillar-card" style="border-color:#16a34a;">
+                <div class="pillar-title">📏 القياس</div>
+                <div class="pillar-text">كود خصم لكل مشهور، وروابط UTM لكل منصة، ومقارنة تكلفة الطلب لكل مشهور لتحديد من يستحق تعاوناً ثانياً.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BUDGET -->
+    <div class="section" style="border-top: 4px solid #c3922f;">
+        <h2 class="section-title" style="border-color:#c3922f;">💰 توزيع الميزانية الإعلانية</h2>
+        <div class="section-sub">ميزانية مبدئية 5,000 ر.س أسبوعياً كحد أعلى — يُصرف منها حسب الأداء وليس إلزامياً</div>
+
+        <div class="table-wrap">
+        <table class="cmp-table" style="min-width:620px;">
+            <thead>
+                <tr><th>القناة</th><th>النسبة</th><th>أسبوعياً</th><th>يومياً (تقريباً)</th><th>الدور في الخطة</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Snapchat</td><td>50%</td><td>2,500 ر.س</td><td>~357 ر.س</td><td>Spark على محتوى المشاهير، ثم حملات شراء وإعادة استهداف</td></tr>
+                <tr><td>TikTok</td><td>30%</td><td>1,500 ر.س</td><td>~214 ر.س</td><td>Dark من محتوى المشاهير وفيديوهات القماش، تحسين على الشراء</td></tr>
+                <tr><td>Instagram</td><td>10%</td><td>500 ر.س</td><td>~71 ر.س</td><td>إعادة استهداف زوار المتجر ومشاهدي الفيديو بشكل أساسي</td></tr>
+                <tr><td>Google Ads</td><td>10%</td><td>500 ر.س</td><td>~71 ر.س</td><td>بحث على كلمات عالية النية والاسم التجاري فقط</td></tr>
+                <tr class="grand-total"><td>الإجمالي</td><td>100%</td><td>5,000 ر.س</td><td>~714 ر.س</td><td>تُعاد الموازنة كل أسبوعين حسب العائد على الإنفاق</td></tr>
+            </tbody>
+        </table>
+        </div>
+
+        <div class="insight-box info" style="margin-top:16px;margin-bottom:0;">
+            <div class="insight-title">📌 ملاحظة على Instagram وGoogle</div>
+            <div class="insight-text">~71 ر.س يومياً لكل منهما ميزانية محدودة لا تكفي لحملات بحث واسعة أو استهداف بارد، لذلك يُركّز Google على عدد قليل من الكلمات الدقيقة، ويُركّز Instagram على إعادة الاستهداف حتى تثبت نتائجه ثم يُرفع.</div>
+        </div>
+    </div>
+
+    <!-- ROADMAP -->
+    <div class="section" style="border-top: 4px solid #0b1426;">
+        <h2 class="section-title" style="border-color:#0b1426;">🗓️ مراحل الخطة الإعلانية</h2>
+        <div class="section-sub">كل مرحلة لها هدف واضح وشرط للانتقال إلى المرحلة التالية</div>
+
+        <div class="month-grid">
+            <div class="month-card m1">
+                <div class="month-top">
+                    <div class="month-name">الشهر الأول · ديسمبر</div>
+                    <div class="month-theme">الإطلاق وتدريب البيكسلات</div>
+                    <div class="month-budget">ذروة موسم الأقمشة الشتوية</div>
+                </div>
+                <div class="month-body">
+                    <div class="mini-label">Snapchat</div>
+                    <ul>
+                        <li>Spark على أول دفعة من محتوى المشاهير بهدف الزيارات / الإضافة للسلة</li>
+                        <li>حملة شراء صغيرة موازية</li>
+                    </ul>
+                    <div class="mini-label">TikTok · Instagram</div>
+                    <ul>
+                        <li>نسخ Dark من فيديوهات المشاهير واختبار 3–5 افتتاحيات</li>
+                        <li>Instagram لإعادة استهداف الزوار</li>
+                    </ul>
+                    <div class="mini-label">Google Ads</div>
+                    <ul>
+                        <li>حملة بحث على الاسم التجاري وكلمات القماش الشتوي</li>
+                    </ul>
+                    <div class="gate">🔓 شرط الانتقال: أحداث شراء كافية على البيكسلات + تحديد أفضل مشهور وأفضل افتتاحية.</div>
+                </div>
+            </div>
+
+            <div class="month-card m2">
+                <div class="month-top">
+                    <div class="month-name">الشهر الثاني · يناير</div>
+                    <div class="month-theme">التحسين على الشراء</div>
+                    <div class="month-budget">برد الشتاء + إجازة منتصف العام</div>
+                </div>
+                <div class="month-body">
+                    <div class="mini-label">Snapchat · TikTok</div>
+                    <ul>
+                        <li>نقل الميزانية تدريجياً لحملات الشراء</li>
+                        <li>إيقاف الإعلانات الأضعف وتوسيع الفائزة</li>
+                        <li>دفعة محتوى جديدة من المشاهير قبل إرهاق الإعلانات</li>
+                    </ul>
+                    <div class="mini-label">Instagram · Google</div>
+                    <ul>
+                        <li>إعلانات كتالوج لإعادة الاستهداف</li>
+                        <li>إطلاق Shopping/PMax إن كان كتالوج زد جاهزاً</li>
+                    </ul>
+                    <div class="gate">🔓 شرط الانتقال: عائد على الإنفاق ثابت أو متحسن لأسبوعين متتاليين.</div>
+                </div>
+            </div>
+
+            <div class="month-card m3">
+                <div class="month-top">
+                    <div class="month-name">الشهر الثالث · فبراير – مارس</div>
+                    <div class="month-theme">رمضان وثوب العيد</div>
+                    <div class="month-budget">+ يوم التأسيس</div>
+                </div>
+                <div class="month-body">
+                    <div class="mini-label">جميع القنوات</div>
+                    <ul>
+                        <li>حملة «قماش ثوب العيد» مبكراً قبل زحمة الخياطين</li>
+                        <li>إدخال الأقمشة الصيفية والخفيفة مع اقتراب العيد في مارس</li>
+                        <li>حملة يوم التأسيس (22 فبراير)</li>
+                        <li>جمهور مشابه (Lookalike) من قائمة المشترين</li>
+                        <li>حملة الهدايا: «قماش هدية لأبوك وزوجك»</li>
+                    </ul>
+                    <div class="gate">📊 يستمر الرفع ما دام العائد على الإنفاق محافظاً على مستواه.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GOOGLE KEYWORDS -->
+    <div class="section" style="border-top: 4px solid #1565c0;">
+        <h2 class="section-title" style="border-color:#1565c0;">🔍 هيكل كلمات البحث على Google</h2>
+        <div class="section-sub">مطابقة تامة ومطابقة عبارة فقط بسبب الميزانية — بمصطلحات سعودية («ثوب» وليس «دشداشة»)</div>
+        <div class="kw-grid">
+            <div class="kw-card">
+                <div class="kw-title">❄️ الأقمشة الشتوية</div>
+                <div class="kw-tags"><span class="kw-tag">قماش ثوب شتوي</span><span class="kw-tag">اقمشة شتوية رجالية</span><span class="kw-tag">قماش شتوي رجالي</span><span class="kw-tag">قماش ثوب شتوي فاخر</span></div>
+            </div>
+            <div class="kw-card">
+                <div class="kw-title">🧶 حسب الخامة</div>
+                <div class="kw-tags"><span class="kw-tag">قماش كشميري رجالي</span><span class="kw-tag">قماش ثوب انجليزي</span><span class="kw-tag">قماش صوف رجالي</span><span class="kw-tag">قماش ثوب سوبر</span></div>
+            </div>
+            <div class="kw-card">
+                <div class="kw-title">🛒 نية الشراء</div>
+                <div class="kw-tags"><span class="kw-tag">شراء قماش ثوب اونلاين</span><span class="kw-tag">متجر اقمشة رجالية</span><span class="kw-tag">افضل قماش ثوب شتوي</span></div>
+            </div>
+            <div class="kw-card">
+                <div class="kw-title">🏷️ الاسم التجاري</div>
+                <div class="kw-tags"><span class="kw-tag">ماجستي للأقمشة</span><span class="kw-tag">majesty fabrics</span><span class="kw-tag">ماجستي اقمشة</span></div>
+            </div>
+            <div class="kw-card neg">
+                <div class="kw-title">⛔ كلمات سلبية مبدئية</div>
+                <div class="kw-tags"><span class="kw-tag">نسائي</span><span class="kw-tag">عبايات</span><span class="kw-tag">فساتين</span><span class="kw-tag">ستائر</span><span class="kw-tag">مفروشات</span><span class="kw-tag">كنب</span><span class="kw-tag">وظائف</span><span class="kw-tag">جملة</span><span class="kw-tag">ثوب جاهز</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="section" style="border-top: 4px solid #1f3a68;">
+        <h2 class="section-title">🎬 زوايا المحتوى الإعلاني</h2>
+        <div class="section-sub">إلى جانب محتوى المشاهير — لتغذية الإعلانات بنسخ جديدة كل أسبوع</div>
+        <div class="pillar-grid">
+            <div class="pillar-card">
+                <div class="pillar-title">🇰🇼 الذوق الكويتي</div>
+                <div class="pillar-text">«17 سنة نختار أقمشة الكويت.. والحين توصلك السعودية» — قصة تميّز العلامة عن عشرات المتاجر المتشابهة.</div>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-title">✋ اختبار القماش</div>
+                <div class="pillar-text">فرك القماش، شدّه، ثنيه، ومقارنته بقماش عادي — يثبت «قماش سوبر» بالصورة بدل الكلام.</div>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-title">👔 من القماش إلى الثوب</div>
+                <div class="pillar-text">القماش ثم الثوب مفصّلاً وملبوساً — يجيب عن سؤال «كيف بيطلع؟».</div>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-title">🔍 لقطات قريبة</div>
+                <div class="pillar-text">ماكرو لنسيج الكشميري والنقشة الإنجليزية تحت إضاءة طبيعية تُظهر اللون الحقيقي.</div>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-title">🎁 القماش كهدية</div>
+                <div class="pillar-text">موجه للنساء: هدية الزوج أو الأب في الشتاء والعيد، مع تغليف فاخر.</div>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-title">📦 تجربة الطلب</div>
+                <div class="pillar-text">فتح الطرد والتغليف ومدة الوصول — يطمئن العميل بشأن الشحن من الكويت.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- OFFERS & RETARGETING -->
+    <div class="section" style="border-top: 4px solid #0891b2;">
+        <h2 class="section-title" style="border-color:#0891b2;">🎁 أفكار العروض وإعادة الاستهداف</h2>
+
+        <div class="section-sub" style="margin-bottom:10px;">أفكار العروض — قائمة على القيمة لا على الخصم العميق</div>
+        <div class="idea-grid" style="margin-bottom:22px;">
+            <div class="idea-card" style="border-color:#1f3a68;">
+                <div class="idea-title" style="color:#14233f;"><span class="idea-num" style="background:#1f3a68;">1</span>باقة الشتاء</div>
+                <div class="idea-text">2 أو 3 أقمشة بسعر خاص، لمنافسة عروض «3 بسعر» دون تقليد أرخص منافس.</div>
+            </div>
+            <div class="idea-card" style="border-color:#1f3a68;">
+                <div class="idea-title" style="color:#14233f;"><span class="idea-num" style="background:#1f3a68;">2</span>شحن مجاني بحد أدنى</div>
+                <div class="idea-text">يسد أكبر فجوة أمام المنافسين ويرفع قيمة السلة.</div>
+            </div>
+            <div class="idea-card" style="border-color:#1f3a68;">
+                <div class="idea-title" style="color:#14233f;"><span class="idea-num" style="background:#1f3a68;">3</span>كود المشهور</div>
+                <div class="idea-text">خصم خاص لمتابعي كل مشهور — حافز للشراء وأداة قياس في الوقت نفسه.</div>
+            </div>
+            <div class="idea-card" style="border-color:#1f3a68;">
+                <div class="idea-title" style="color:#14233f;"><span class="idea-num" style="background:#1f3a68;">4</span>هدية مع الطلب</div>
+                <div class="idea-text">أزرار أو كبك أو تغليف هدية فاخر — يعزز الفخامة بدل خفض السعر.</div>
+            </div>
+            <div class="idea-card" style="border-color:#1f3a68;">
+                <div class="idea-title" style="color:#14233f;"><span class="idea-num" style="background:#1f3a68;">5</span>ثوب العيد مبكراً</div>
+                <div class="idea-text">حافز للطلب في أول رمضان قبل زحمة الخياطين.</div>
+            </div>
+        </div>
+
+        <div class="section-sub" style="margin-bottom:10px;">أفكار إعادة الاستهداف (Retargeting)</div>
+        <div class="idea-grid">
+            <div class="idea-card" style="border-color:#0891b2;">
+                <div class="idea-title" style="color:#0e7490;"><span class="idea-num" style="background:#0891b2;">1</span>مشاهدو فيديوهات المشاهير</div>
+                <div class="idea-text">من شاهد 50% أو أكثر، بإعلان يعرض الباقة وكود الخصم.</div>
+            </div>
+            <div class="idea-card" style="border-color:#0891b2;">
+                <div class="idea-title" style="color:#0e7490;"><span class="idea-num" style="background:#0891b2;">2</span>زوار المنتجات دون شراء</div>
+                <div class="idea-text">إعلانات كتالوج بالأقمشة نفسها التي تصفّحها الزائر.</div>
+            </div>
+            <div class="idea-card" style="border-color:#0891b2;">
+                <div class="idea-title" style="color:#0e7490;"><span class="idea-num" style="background:#0891b2;">3</span>السلات المتروكة</div>
+                <div class="idea-text">تذكير مع إبراز الشحن المجاني والتقسيط ومدة التوصيل.</div>
+            </div>
+            <div class="idea-card" style="border-color:#0891b2;">
+                <div class="idea-title" style="color:#0e7490;"><span class="idea-num" style="background:#0891b2;">4</span>المشترون السابقون</div>
+                <div class="idea-text">إشعار بالأقمشة الجديدة قبل العيد والصيف.</div>
+            </div>
+            <div class="idea-card" style="border-color:#0891b2;">
+                <div class="idea-title" style="color:#0e7490;"><span class="idea-num" style="background:#0891b2;">5</span>جمهور مشابه (Lookalike)</div>
+                <div class="idea-text">يُبنى من قائمة المشترين فور توفر عدد كافٍ من الطلبات.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHALLENGES -->
+    <div class="section" style="border-top: 4px solid #dc2626;">
+        <h2 class="section-title" style="border-color:#dc2626;">🧗 أبرز التحديات في البداية وطريقة التعامل معها</h2>
+        <div class="section-sub">متجر جديد · حسابات إعلانية جديدة · بيكسلات جديدة</div>
+        <div class="challenge-grid">
+            <div class="challenge-card">
+                <div class="challenge-title">بيكسل سناب بلا بيانات شراء <span class="badge badge-red">مرتفع</span></div>
+                <div class="challenge-text">حملات الشراء قد لا تُتاح بنافذة 7 أيام، وتكون مكلفة في البداية لغياب الإشارات.</div>
+                <div class="challenge-fix">البدء بهدف الزيارات/الإضافة للسلة على Spark، ثم التحويل التدريجي للشراء بعد تجميع المشتريات.</div>
+            </div>
+            <div class="challenge-card">
+                <div class="challenge-title">حسابات إعلانية جديدة <span class="badge badge-red">مرتفع</span></div>
+                <div class="challenge-text">حدود إنفاق يومية منخفضة في البداية، ومراجعات أبطأ للإعلانات، واحتمال تعليق الحساب لأي ملاحظة.</div>
+                <div class="challenge-fix">توثيق النشاط ووسيلة الدفع مبكراً، ورفع الإنفاق تدريجياً، والالتزام بسياسات الإعلانات وتجنب الادعاءات المبالغ فيها.</div>
+            </div>
+            <div class="challenge-card">
+                <div class="challenge-title">ثقة متجر جديد يشحن من الخارج <span class="badge badge-red">مرتفع</span></div>
+                <div class="challenge-text">لا تقييمات حقيقية، والشحن من الكويت بمدة غير معلنة أمام منافسين محليين يوصلون مجاناً خلال أيام.</div>
+                <div class="challenge-fix">مدة توصيل مكتوبة وواقعية، شحن مجاني بحد أدنى، محتوى المشاهير وفيديوهات فتح الطرد، وطلب تقييم من كل عميل.</div>
+            </div>
+            <div class="challenge-card">
+                <div class="challenge-title">حرب الباقات والأسعار <span class="badge badge-red">مرتفع</span></div>
+                <div class="challenge-text">179 ر.س للقطعة أمام 3 قطع بـ199–339 ر.س عند المنافسين.</div>
+                <div class="challenge-fix">باقات بقيمة مضافة، ورسالة الجودة («سوبر» + 17 سنة) بدل المنافسة بأقل سعر.</div>
+            </div>
+            <div class="challenge-card mid">
+                <div class="challenge-title">إرهاق محتوى المشاهير <span class="badge badge-gold">متوسط</span></div>
+                <div class="challenge-text">الإعلان نفسه يفقد فعاليته بعد أسابيع، والاعتماد على مشهور واحد يرفع المخاطرة.</div>
+                <div class="challenge-fix">تنويع المشاهير، ودفعة محتوى جديدة كل 3–4 أسابيع، وإعادة مونتاج المقاطع بافتتاحيات مختلفة.</div>
+            </div>
+            <div class="challenge-card mid">
+                <div class="challenge-title">قياس أثر المشاهير <span class="badge badge-gold">متوسط</span></div>
+                <div class="challenge-text">جزء من المبيعات يأتي من مشاهدة المحتوى العضوي ولا يظهر في أرقام الإعلانات.</div>
+                <div class="challenge-fix">كود خصم لكل مشهور، وروابط UTM، والحكم بأرقام زد الإجمالية وليس أرقام المنصات وحدها.</div>
+            </div>
+            <div class="challenge-card mid">
+                <div class="challenge-title">ميزانية Instagram وGoogle المحدودة <span class="badge badge-gold">متوسط</span></div>
+                <div class="challenge-text">~71 ر.س يومياً لكل منهما تخرج نتائج بطيئة وبيانات قليلة.</div>
+                <div class="challenge-fix">حصرهما في إعادة الاستهداف والكلمات الدقيقة، ورفعهما فقط إذا أثبتا عائداً أعلى.</div>
+            </div>
+            <div class="challenge-card mid">
+                <div class="challenge-title">طبيعة القماش الحسية <span class="badge badge-gold">متوسط</span></div>
+                <div class="challenge-text">العميل يريد لمس القماش ورؤية لونه الحقيقي قبل الشراء.</div>
+                <div class="challenge-fix">فيديو لكل قماش تحت إضاءة طبيعية، ومواصفات كاملة، وسياسة الاستبدال ظاهرة في صفحة المنتج.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KPIs -->
+    <div class="section" style="border-top: 4px solid #1b5e20;">
+        <h2 class="section-title" style="border-color:#1b5e20;">📊 مؤشرات الأداء الرئيسية (KPIs)</h2>
+        <div class="section-sub">تُحدَّد القيم المستهدفة بنهاية الشهر الأول بناءً على متوسط قيمة الطلب الفعلي من زد</div>
+        <div class="table-wrap">
+        <table class="cmp-table" style="min-width:560px;">
+            <thead><tr><th>المؤشر</th><th>القناة</th><th>قاعدة القرار</th></tr></thead>
+            <tbody>
+                <tr><td>العائد على الإنفاق (ROAS)</td><td>جميع القنوات</td><td>المرجع الأساسي لرفع أو خفض الميزانية، ويُقاس من أرقام زد</td></tr>
+                <tr><td>تكلفة الطلب (CPA)</td><td>جميع القنوات</td><td>إعلان ينفق ضعف المستهدف دون تحويل يُوقف</td></tr>
+                <tr><td>عدد أحداث الشراء على البيكسل</td><td>Snapchat</td><td>يحدد موعد التحويل إلى حملات الشراء</td></tr>
+                <tr><td>تكلفة الإضافة للسلة</td><td>Snapchat · TikTok</td><td>مؤشر مبكر لجودة الزيارات قبل تجميع المشتريات</td></tr>
+                <tr><td>نسبة مشاهدة أول ثانيتين</td><td>Snapchat · TikTok · Instagram</td><td>تحدد أقوى المشاهير والافتتاحيات لإعادة استخدامها</td></tr>
+                <tr><td>مبيعات كل كود مشهور</td><td>Snapchat</td><td>تحدد من يستحق تعاوناً ثانياً</td></tr>
+                <tr><td>متوسط قيمة الطلب (AOV)</td><td>المتجر</td><td>يقيس أثر الباقات والشحن المجاني بحد أدنى</td></tr>
+            </tbody>
+        </table>
+        </div>
+    </div>
+
+    <!-- WHAT WE WILL WORK ON -->
+    <div class="section" style="border-top: 4px solid #0b1426;">
+        <h2 class="section-title" style="border-color:#0b1426;">🛠️ ما سيتم العمل عليه</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:24px;">
+            <div style="padding:16px;background:#f1f4fa;border-radius:10px;border-right:4px solid #1f3a68;">
+                <div style="font-size:13px;font-weight:700;color:#14233f;margin-bottom:8px;">1. تجهيز المتجر والتتبع</div>
+                <div style="font-size:12px;color:#14233f;line-height:1.7;">مراجعة ملاحظات المتجر قبل الإطلاق، وربط البيكسلات وConversions API واختبار الأحداث، وتجهيز الحسابات الإعلانية.</div>
+            </div>
+            <div style="padding:16px;background:#fffde6;border-radius:10px;border-right:4px solid #e8c400;">
+                <div style="font-size:13px;font-weight:700;color:#5c4d00;margin-bottom:8px;">2. إطلاق محتوى المشاهير</div>
+                <div style="font-size:12px;color:#5c4d00;line-height:1.7;">تشغيل Spark على سناب ونسخ Dark على TikTok وInstagram، مع خطة واضحة لتدريب البيكسل والانتقال لحملات الشراء.</div>
+            </div>
+            <div style="padding:16px;background:#eff6ff;border-radius:10px;border-right:4px solid #2563eb;">
+                <div style="font-size:13px;font-weight:700;color:#1e40af;margin-bottom:8px;">3. متابعة وتقارير دورية</div>
+                <div style="font-size:12px;color:#1e3a8a;line-height:1.7;">تقرير أداء أسبوعي يقارن النتائج بالمستهدف، ويحدد كم يُصرف من الميزانية الأسبوعية وأين.</div>
+            </div>
+        </div>
+
+        <div class="section-sub" style="margin-bottom:10px;padding-right:0;">اختبارات الأداء المخطط لها</div>
+        <div class="idea-grid">
+            <div class="idea-card" style="border-color:#0b1426;">
+                <div class="idea-title" style="color:#0b1426;"><span class="idea-num" style="background:#0b1426;">1</span>اختبار المشاهير</div>
+                <div class="idea-text">مقارنة تكلفة الطلب لكل مشهور على Spark لتحديد الأعلى عائداً.</div>
+            </div>
+            <div class="idea-card" style="border-color:#0b1426;">
+                <div class="idea-title" style="color:#0b1426;"><span class="idea-num" style="background:#0b1426;">2</span>اختبار الافتتاحية</div>
+                <div class="idea-text">الفيديو نفسه بثلاث افتتاحيات مختلفة على TikTok وInstagram.</div>
+            </div>
+            <div class="idea-card" style="border-color:#0b1426;">
+                <div class="idea-title" style="color:#0b1426;"><span class="idea-num" style="background:#0b1426;">3</span>اختبار هدف الحملة</div>
+                <div class="idea-text">الإضافة للسلة مقابل الشراء على سناب بعد تجميع البيانات.</div>
+            </div>
+            <div class="idea-card" style="border-color:#0b1426;">
+                <div class="idea-title" style="color:#0b1426;"><span class="idea-num" style="background:#0b1426;">4</span>اختبار الرسالة</div>
+                <div class="idea-text">«الذوق الكويتي منذ 17 سنة» مقابل «باقة الشتاء والشحن المجاني».</div>
+            </div>
+            <div class="idea-card" style="border-color:#0b1426;">
+                <div class="idea-title" style="color:#0b1426;"><span class="idea-num" style="background:#0b1426;">5</span>اختبار الجمهور</div>
+                <div class="idea-text">رجال مقابل نساء يشترين كهدية، لتحديد الشريحة الأعلى عائداً.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div style="text-align:center;padding:20px;color:#94a3b8;font-size:12px;">
+        إعداد: <a href="https://wa.me/201558636063" style="color:#1f3a68;text-decoration:none;font-weight:700;">Ahmed Shaaban — أحمد شعبان</a> · أخصائي تسويق الأداء (Performance Marketer)
+    </div>
+
+</div>
+</body>
+</html>
